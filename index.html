@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسار — تأجير سيارات فاخرة تحت الطلب</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<!-- شريط الطريق العلوي: يتحرك عليه مؤشر السيارة حسب نسبة السكرول -->
+<div id="road-progress" aria-hidden="true">
+  <div class="track">
+    <span class="pct" id="pct-label">00%</span>
+    <svg class="car-marker" id="car-marker" viewBox="0 0 64 32" fill="none">
+      <path d="M4 22 L10 12 Q13 9 18 9 H40 Q46 9 49 13 L54 22 Z" fill="currentColor" opacity="0.9"/>
+      <circle class="wheel" cx="16" cy="23" r="5" fill="#0A0C0F" stroke="currentColor" stroke-width="2.5"/>
+      <circle class="wheel" cx="44" cy="23" r="5" fill="#0A0C0F" stroke="currentColor" stroke-width="2.5"/>
+    </svg>
+  </div>
+</div>
+
+<header class="site-nav">
+  <div class="container row">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 15l1.6-4.8A2 2 0 0 1 6.5 9h11a2 2 0 0 1 1.9 1.2L21 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15" width="18" height="4" rx="1.5" fill="currentColor"/><circle cx="7.5" cy="19" r="1.8" fill="#0A0C0F" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="19" r="1.8" fill="#0A0C0F" stroke="currentColor" stroke-width="1.6"/></svg>
+      مسار
+    </a>
+    <nav class="nav-links">
+      <a href="#fleet">الأسطول</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#features">ليه مسار</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+    <a href="#book" class="nav-cta">احجز عربيتك</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">تأجير سيارات فاخرة · توصيل خلال ساعتين</span>
+        <h1>رحلتك تستاهل عربية<br>تليق بيها<span class="accent">.</span></h1>
+        <p class="lede">من الرياضية للفاخرة، اختار عربيتك واحجزها أونلاين في دقيقتين، واستلمها لحد باب بيتك جاهزة بالكامل.</p>
+        <div class="hero-actions">
+          <a href="#fleet" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            تصفح الأسطول
+          </a>
+          <a href="dashboard.html" class="btn-ghost">لوحة تحكم الأدمن</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b data-count="420">0</b><span>عربية متاحة</span></div>
+          <div class="stat"><b data-count="18">0</b><span>مدينة نغطيها</span></div>
+          <div class="stat"><b data-count="97">0</b><span>% رضا العملاء</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="road-strip" aria-hidden="true"></div>
+        <svg class="hero-car" viewBox="0 0 220 100" fill="none" aria-hidden="true">
+          <path d="M14 66 L28 34 Q34 26 46 26 H150 Q166 26 176 40 L198 66 Z" fill="currentColor"/>
+          <path class="accent-part" d="M50 30 L60 46 H140 L148 30 Z" fill="#0A0C0F" opacity="0.35"/>
+          <rect x="14" y="60" width="192" height="10" rx="5" fill="currentColor"/>
+          <circle class="wheel" cx="54" cy="70" r="15" fill="#0A0C0F" stroke="currentColor" stroke-width="5"/>
+          <circle class="wheel" cx="160" cy="70" r="15" fill="#0A0C0F" stroke="currentColor" stroke-width="5"/>
+          <circle cx="188" cy="46" r="4" class="accent-part" fill="#D8A853"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="road-divider"></div>
+
+  <!-- ================= FLEET ================= -->
+  <section id="fleet">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">الأسطول</span>
+        <h2>عربيات مختارة لكل رحلة</h2>
+        <p>من التيرن الاقتصادي لحد السوبركار، كل عربية اتفحصت وجاهزة تسليم فوري.</p>
+      </div>
+
+      <div class="fleet-grid" id="fleet-grid">
+        <article class="car-card reveal">
+          <span class="tag">SUV فاخر</span>
+          <svg class="car-icon" viewBox="0 0 220 100" fill="none"><path d="M10 68 L26 30 Q32 22 44 22 H160 Q174 22 182 36 L204 68 Z" fill="currentColor"/><rect x="10" y="62" width="194" height="10" rx="5" fill="currentColor"/><circle class="wheel" cx="52" cy="72" r="15" fill="#171B21" stroke="currentColor" stroke-width="5"/><circle class="wheel" cx="164" cy="72" r="15" fill="#171B21" stroke="currentColor" stroke-width="5"/></svg>
+          <h3>رانج روفر سبورت</h3>
+          <p class="spec">أتوماتيك · 5 راكب · دفع رباعي</p>
+          <div class="price-row"><b>2400 <span>ج/يوم</span></b><a href="#book" class="book-link">احجزها ←</a></div>
+        </article>
+
+        <article class="car-card reveal">
+          <span class="tag">رياضية</span>
+          <svg class="car-icon" viewBox="0 0 220 100" fill="none"><path d="M14 70 L34 40 Q40 30 56 28 H150 Q166 30 176 44 L200 70 Z" fill="currentColor"/><rect x="14" y="64" width="186" height="9" rx="4.5" fill="currentColor"/><circle class="wheel" cx="56" cy="74" r="14" fill="#171B21" stroke="currentColor" stroke-width="5"/><circle class="wheel" cx="158" cy="74" r="14" fill="#171B21" stroke="currentColor" stroke-width="5"/></svg>
+          <h3>بورش 911 كاريرا</h3>
+          <p class="spec">أتوماتيك · 2 راكب · 450 حصان</p>
+          <div class="price-row"><b>4800 <span>ج/يوم</span></b><a href="#book" class="book-link">احجزها ←</a></div>
+        </article>
+
+        <article class="car-card reveal">
+          <span class="tag">اقتصادي</span>
+          <svg class="car-icon" viewBox="0 0 220 100" fill="none"><path d="M18 68 L30 40 Q35 32 46 32 H164 Q174 32 180 42 L196 68 Z" fill="currentColor"/><rect x="18" y="62" width="180" height="9" rx="4.5" fill="currentColor"/><circle class="wheel" cx="56" cy="72" r="14" fill="#171B21" stroke="currentColor" stroke-width="5"/><circle class="wheel" cx="158" cy="72" r="14" fill="#171B21" stroke="currentColor" stroke-width="5"/></svg>
+          <h3>هيونداي إلنترا</h3>
+          <p class="spec">أتوماتيك · 5 راكب · اقتصادي بنزين</p>
+          <div class="price-row"><b>750 <span>ج/يوم</span></b><a href="#book" class="book-link">احجزها ←</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS BAND ================= -->
+  <div class="stats-band">
+    <div class="container stats-grid">
+      <div><div class="num" data-count="12500">0</div><div class="label">حجز اتنفذ بنجاح</div></div>
+      <div><div class="num" data-count="420">0</div><div class="label">عربية في الأسطول</div></div>
+      <div><div class="num" data-count="18">0</div><div class="label">مدينة نوصّل لها</div></div>
+      <div><div class="num" data-count="35">0</div><div class="label">دقيقة متوسط وقت التسليم</div></div>
+    </div>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">إزاي بيشتغل</span>
+        <h2>من الاختيار للطريق في 3 خطوات</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="line"></span>
+          <span class="step-num">01 / اختيار</span>
+          <h3>اختار عربيتك</h3>
+          <p>فلتر حسب النوع، السعر، والمدينة، وشوف تفاصيل كل عربية بالصور والمواصفات.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="line"></span>
+          <span class="step-num">02 / حجز</span>
+          <h3>احجز وادفع أونلاين</h3>
+          <p>تأكيد فوري، ودفع آمن بالبطاقة أو كاش عند الاستلام.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="step-num">03 / استلام</span>
+          <h3>استلم عربيتك</h3>
+          <p>هنوصّلها لحد ما تحب، مفحوصة وممتلية بنزين وجاهزة للطريق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">ليه مسار</span>
+        <h2>مش بس تأجير عربيات</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h4>تأمين شامل</h4>
+          <p>كل عربية مؤمنة بالكامل ضد الحوادث والسرقة.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h4>توصيل خلال ساعتين</h4>
+          <p>في القاهرة والجيزة، عربيتك توصلك في أقل من ساعتين.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 12l4-4M4 12l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h4>إلغاء مجاني</h4>
+          <p>قدر تلغي أو تعدّل حجزك مجانًا لحد 24 ساعة قبل الميعاد.</p>
+        </div>
+        <div class="feature-card reveal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-4 8-8 11z" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h4>دعم 24 ساعة</h4>
+          <p>فريقنا موجود طول اليوم لو احتجت أي مساعدة على الطريق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section id="book">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>جاهز تحجز عربيتك؟</h2>
+        <p>سجّل دلوقتي وخد خصم 15% على أول حجز.</p>
+        <a href="#booking-form" class="btn-primary">ابدأ الحجز الآن</a>
+      </div>
+
+      <div class="panel booking-panel reveal" id="booking-form">
+        <div class="section-head" style="margin-bottom:30px;">
+          <span class="eyebrow">حجز مباشر</span>
+          <h2 style="font-size:26px;">بياناتك وهنرجعلك بالتأكيد</h2>
+        </div>
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <label>الاسم بالكامل
+              <input type="text" name="customer_name" required placeholder="اكتب اسمك">
+            </label>
+            <label>رقم الموبايل
+              <input type="tel" name="phone" required placeholder="01xxxxxxxxx">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>العربية
+              <select name="car_id" id="carSelect" required></select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>تاريخ الاستلام
+              <input type="date" name="start_date" required>
+            </label>
+            <label>تاريخ التسليم
+              <input type="date" name="end_date" required>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary" id="bookingSubmit">تأكيد الحجز</button>
+          <p id="bookingMsg" class="booking-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 15l1.6-4.8A2 2 0 0 1 6.5 9h11a2 2 0 0 1 1.9 1.2L21 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15" width="18" height="4" rx="1.5" fill="currentColor"/></svg>
+        مسار
+      </a>
+      <div class="footer-links">
+        <a href="#fleet">الأسطول</a>
+        <a href="#how">إزاي بيشتغل</a>
+        <a href="dashboard.html">لوحة التحكم</a>
+        <a href="#top">تواصل معانا</a>
+      </div>
+    </div>
+    <p class="footer-fine">© 2026 مسار لتأجير السيارات. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
